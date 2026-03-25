@@ -1,0 +1,963 @@
+{
+  "overview": {
+    "total_novels": 200,
+    "avg_score": 8.03,
+    "max_score": 9.9,
+    "min_score": 5.4,
+    "total_clicks": 3021729521,
+    "total_collects": 89366676,
+    "total_comments": 24704939,
+    "avg_word_count": 2550751,
+    "total_word_count": 510150121,
+    "total_authors": 35,
+    "total_categories": 10,
+    "status_stats": {
+      "已完结": 102,
+      "连载中": 98
+    }
+  },
+  "category_analysis": [
+    {
+      "category": "二次元",
+      "count": 25,
+      "avg_score": 8.05,
+      "total_clicks": 257298822,
+      "total_collects": 7628916,
+      "avg_word_count": 2486247
+    },
+    {
+      "category": "玄幻",
+      "count": 25,
+      "avg_score": 7.73,
+      "total_clicks": 636026148,
+      "total_collects": 17811622,
+      "avg_word_count": 2582521
+    },
+    {
+      "category": "都市",
+      "count": 24,
+      "avg_score": 8.16,
+      "total_clicks": 632686375,
+      "total_collects": 20230494,
+      "avg_word_count": 2256266
+    },
+    {
+      "category": "科幻",
+      "count": 24,
+      "avg_score": 7.89,
+      "total_clicks": 234620411,
+      "total_collects": 6925933,
+      "avg_word_count": 2383865
+    },
+    {
+      "category": "悬疑",
+      "count": 23,
+      "avg_score": 8.16,
+      "total_clicks": 265380457,
+      "total_collects": 6423897,
+      "avg_word_count": 2645687
+    },
+    {
+      "category": "军事",
+      "count": 19,
+      "avg_score": 7.92,
+      "total_clicks": 200423286,
+      "total_collects": 5714781,
+      "avg_word_count": 2541509
+    },
+    {
+      "category": "体育",
+      "count": 17,
+      "avg_score": 8.25,
+      "total_clicks": 163562619,
+      "total_collects": 5386795,
+      "avg_word_count": 2754622
+    },
+    {
+      "category": "历史",
+      "count": 17,
+      "avg_score": 8.36,
+      "total_clicks": 182365043,
+      "total_collects": 6050437,
+      "avg_word_count": 2607590
+    },
+    {
+      "category": "仙侠",
+      "count": 14,
+      "avg_score": 8.15,
+      "total_clicks": 351998327,
+      "total_collects": 10974043,
+      "avg_word_count": 2567115
+    },
+    {
+      "category": "游戏",
+      "count": 12,
+      "avg_score": 7.7,
+      "total_clicks": 97368033,
+      "total_collects": 2219758,
+      "avg_word_count": 2985929
+    }
+  ],
+  "score_distribution": {
+    "distribution": [
+      {
+        "score_range": "6.0-6.5",
+        "count": 4,
+        "avg_clicks": 18359864
+      },
+      {
+        "score_range": "6.5-7.0",
+        "count": 11,
+        "avg_clicks": 16210531
+      },
+      {
+        "score_range": "7.0-7.5",
+        "count": 29,
+        "avg_clicks": 14864625
+      },
+      {
+        "score_range": "7.5-8.0",
+        "count": 45,
+        "avg_clicks": 16045161
+      },
+      {
+        "score_range": "8.0-8.5",
+        "count": 49,
+        "avg_clicks": 14645676
+      },
+      {
+        "score_range": "8.5-9.0",
+        "count": 38,
+        "avg_clicks": 14325914
+      },
+      {
+        "score_range": "9.0-9.5",
+        "count": 16,
+        "avg_clicks": 14811985
+      },
+      {
+        "score_range": "9.5-10.0",
+        "count": 7,
+        "avg_clicks": 16688110
+      },
+      {
+        "score_range": "<6.0",
+        "count": 1,
+        "avg_clicks": 1036454
+      }
+    ],
+    "level_distribution": [
+      {
+        "level": "一般",
+        "count": 15,
+        "avg_clicks": 16783687
+      },
+      {
+        "level": "优秀",
+        "count": 23,
+        "avg_clicks": 15382979
+      },
+      {
+        "level": "中等",
+        "count": 74,
+        "avg_clicks": 15582519
+      },
+      {
+        "level": "良好",
+        "count": 87,
+        "avg_clicks": 14506010
+      },
+      {
+        "level": "较差",
+        "count": 1,
+        "avg_clicks": 1036454
+      }
+    ]
+  },
+  "top_novels": {
+    "top_click": [
+      {
+        "rank": 1,
+        "name": "三国之最强皇帝60",
+        "author": "木苏里",
+        "category": "玄幻",
+        "score": 8.1,
+        "click_count": 47516803,
+        "collect_count": 2248913,
+        "status": "已完结"
+      },
+      {
+        "rank": 2,
+        "name": "天官赐福35",
+        "author": "萧鼎",
+        "category": "都市",
+        "score": 7.5,
+        "click_count": 46930573,
+        "collect_count": 1809620,
+        "status": "连载中"
+      },
+      {
+        "rank": 3,
+        "name": "都市之最强狂兵",
+        "author": "天蚕土豆",
+        "category": "都市",
+        "score": 8.8,
+        "click_count": 46254082,
+        "collect_count": 517731,
+        "status": "已完结"
+      },
+      {
+        "rank": 4,
+        "name": "星际商人43",
+        "author": "老鹰吃小鸡",
+        "category": "仙侠",
+        "score": 8.7,
+        "click_count": 45980343,
+        "collect_count": 693134,
+        "status": "已完结"
+      },
+      {
+        "rank": 5,
+        "name": "网游之近战法师",
+        "author": "烽火戏诸侯",
+        "category": "玄幻",
+        "score": 8.0,
+        "click_count": 43997115,
+        "collect_count": 1362424,
+        "status": "连载中"
+      },
+      {
+        "rank": 6,
+        "name": "悟空传46",
+        "author": "紫金陈",
+        "category": "都市",
+        "score": 7.0,
+        "click_count": 43533406,
+        "collect_count": 1677167,
+        "status": "已完结"
+      },
+      {
+        "rank": 7,
+        "name": "我的治愈系游戏",
+        "author": "猫腻",
+        "category": "玄幻",
+        "score": 7.5,
+        "click_count": 43403243,
+        "collect_count": 1110061,
+        "status": "连载中"
+      },
+      {
+        "rank": 8,
+        "name": "斗破苍穹",
+        "author": "木苏里",
+        "category": "玄幻",
+        "score": 7.4,
+        "click_count": 43350132,
+        "collect_count": 553852,
+        "status": "连载中"
+      },
+      {
+        "rank": 9,
+        "name": "网球王子",
+        "author": "骷髅精灵",
+        "category": "玄幻",
+        "score": 7.2,
+        "click_count": 42091719,
+        "collect_count": 1335402,
+        "status": "已完结"
+      },
+      {
+        "rank": 10,
+        "name": "三寸人间90",
+        "author": "打眼",
+        "category": "都市",
+        "score": 7.2,
+        "click_count": 41566389,
+        "collect_count": 1978161,
+        "status": "已完结"
+      }
+    ],
+    "top_score": [
+      {
+        "rank": 1,
+        "name": "福尔摩斯新传14",
+        "author": "打眼",
+        "category": "悬疑",
+        "score": 9.9,
+        "click_count": 9461843,
+        "collect_count": 157353,
+        "status": "已完结"
+      },
+      {
+        "rank": 2,
+        "name": "都市超级医仙",
+        "author": "骷髅精灵",
+        "category": "都市",
+        "score": 9.8,
+        "click_count": 41114654,
+        "collect_count": 533364,
+        "status": "已完结"
+      },
+      {
+        "rank": 3,
+        "name": "铁血大明",
+        "author": "月关",
+        "category": "体育",
+        "score": 9.8,
+        "click_count": 6477768,
+        "collect_count": 212649,
+        "status": "连载中"
+      },
+      {
+        "rank": 4,
+        "name": "庆余年6",
+        "author": "紫金陈",
+        "category": "都市",
+        "score": 9.6,
+        "click_count": 6996848,
+        "collect_count": 107394,
+        "status": "连载中"
+      },
+      {
+        "rank": 5,
+        "name": "星际迷途37",
+        "author": "萧鼎",
+        "category": "军事",
+        "score": 9.6,
+        "click_count": 16911633,
+        "collect_count": 434349,
+        "status": "已完结"
+      },
+      {
+        "rank": 6,
+        "name": "星际迷途74",
+        "author": "三少爷的剑",
+        "category": "都市",
+        "score": 9.5,
+        "click_count": 32399924,
+        "collect_count": 1323334,
+        "status": "连载中"
+      },
+      {
+        "rank": 7,
+        "name": "遮天23",
+        "author": "随风飞翔",
+        "category": "科幻",
+        "score": 9.5,
+        "click_count": 3454097,
+        "collect_count": 130431,
+        "status": "已完结"
+      },
+      {
+        "rank": 8,
+        "name": "总裁的秘密情人",
+        "author": "宅猪",
+        "category": "历史",
+        "score": 9.4,
+        "click_count": 9253539,
+        "collect_count": 401355,
+        "status": "已完结"
+      },
+      {
+        "rank": 9,
+        "name": "网游之最强刺客39",
+        "author": "我吃西红柿",
+        "category": "二次元",
+        "score": 9.3,
+        "click_count": 19864039,
+        "collect_count": 726215,
+        "status": "连载中"
+      },
+      {
+        "rank": 10,
+        "name": "超维战记",
+        "author": "梦入神机",
+        "category": "都市",
+        "score": 9.3,
+        "click_count": 14207610,
+        "collect_count": 689416,
+        "status": "已完结"
+      }
+    ],
+    "top_collect": [
+      {
+        "rank": 1,
+        "name": "三国之最强皇帝60",
+        "author": "木苏里",
+        "category": "玄幻",
+        "score": 8.1,
+        "click_count": 47516803,
+        "collect_count": 2248913,
+        "status": "已完结"
+      },
+      {
+        "rank": 2,
+        "name": "流浪地球4",
+        "author": "血红",
+        "category": "都市",
+        "score": 7.9,
+        "click_count": 40562162,
+        "collect_count": 1994786,
+        "status": "连载中"
+      },
+      {
+        "rank": 3,
+        "name": "三寸人间90",
+        "author": "打眼",
+        "category": "都市",
+        "score": 7.2,
+        "click_count": 41566389,
+        "collect_count": 1978161,
+        "status": "已完结"
+      },
+      {
+        "rank": 4,
+        "name": "天官赐福35",
+        "author": "萧鼎",
+        "category": "都市",
+        "score": 7.5,
+        "click_count": 46930573,
+        "collect_count": 1809620,
+        "status": "连载中"
+      },
+      {
+        "rank": 5,
+        "name": "盘龙",
+        "author": "猫腻",
+        "category": "玄幻",
+        "score": 7.8,
+        "click_count": 35552602,
+        "collect_count": 1728065,
+        "status": "连载中"
+      },
+      {
+        "rank": 6,
+        "name": "悟空传46",
+        "author": "紫金陈",
+        "category": "都市",
+        "score": 7.0,
+        "click_count": 43533406,
+        "collect_count": 1677167,
+        "status": "已完结"
+      },
+      {
+        "rank": 7,
+        "name": "魔道祖师96",
+        "author": "爱潜水的乌贼",
+        "category": "玄幻",
+        "score": 8.5,
+        "click_count": 39400760,
+        "collect_count": 1627636,
+        "status": "已完结"
+      },
+      {
+        "rank": 8,
+        "name": "重生之将门毒后",
+        "author": "天下霸唱",
+        "category": "仙侠",
+        "score": 6.4,
+        "click_count": 38380158,
+        "collect_count": 1618148,
+        "status": "连载中"
+      },
+      {
+        "rank": 9,
+        "name": "斗罗大陆",
+        "author": "耳根",
+        "category": "都市",
+        "score": 8.6,
+        "click_count": 41471921,
+        "collect_count": 1543005,
+        "status": "连载中"
+      },
+      {
+        "rank": 10,
+        "name": "全职高手78",
+        "author": "打眼",
+        "category": "都市",
+        "score": 7.8,
+        "click_count": 38495123,
+        "collect_count": 1469209,
+        "status": "已完结"
+      }
+    ]
+  },
+  "author_analysis": [
+    {
+      "rank": 1,
+      "author": "骷髅精灵",
+      "novel_count": 10,
+      "avg_score": 8.13,
+      "total_clicks": 211156294,
+      "total_collects": 5898515,
+      "max_score": 9.8
+    },
+    {
+      "rank": 2,
+      "author": "打眼",
+      "novel_count": 9,
+      "avg_score": 7.73,
+      "total_clicks": 157692734,
+      "total_collects": 5649945,
+      "max_score": 9.9
+    },
+    {
+      "rank": 3,
+      "author": "猫腻",
+      "novel_count": 7,
+      "avg_score": 8.0,
+      "total_clicks": 153471278,
+      "total_collects": 4804045,
+      "max_score": 9.0
+    },
+    {
+      "rank": 4,
+      "author": "木苏里",
+      "novel_count": 6,
+      "avg_score": 7.93,
+      "total_clicks": 151424666,
+      "total_collects": 5188866,
+      "max_score": 9.0
+    },
+    {
+      "rank": 5,
+      "author": "耳根",
+      "novel_count": 11,
+      "avg_score": 8.08,
+      "total_clicks": 137271356,
+      "total_collects": 4541261,
+      "max_score": 9.1
+    },
+    {
+      "rank": 6,
+      "author": "天下霸唱",
+      "novel_count": 6,
+      "avg_score": 7.4,
+      "total_clicks": 119420492,
+      "total_collects": 3904794,
+      "max_score": 8.9
+    },
+    {
+      "rank": 7,
+      "author": "血红",
+      "novel_count": 8,
+      "avg_score": 8.15,
+      "total_clicks": 117701411,
+      "total_collects": 3619921,
+      "max_score": 9.0
+    },
+    {
+      "rank": 8,
+      "author": "爱潜水的乌贼",
+      "novel_count": 5,
+      "avg_score": 8.4,
+      "total_clicks": 117354642,
+      "total_collects": 3406177,
+      "max_score": 8.7
+    },
+    {
+      "rank": 9,
+      "author": "雷欧幻像",
+      "novel_count": 9,
+      "avg_score": 8.21,
+      "total_clicks": 115203919,
+      "total_collects": 3520261,
+      "max_score": 8.9
+    },
+    {
+      "rank": 10,
+      "author": "墨香铜臭",
+      "novel_count": 6,
+      "avg_score": 7.67,
+      "total_clicks": 102305172,
+      "total_collects": 2705789,
+      "max_score": 8.2
+    },
+    {
+      "rank": 11,
+      "author": "萧鼎",
+      "novel_count": 6,
+      "avg_score": 8.15,
+      "total_clicks": 101126305,
+      "total_collects": 3472246,
+      "max_score": 9.6
+    },
+    {
+      "rank": 12,
+      "author": "紫金陈",
+      "novel_count": 6,
+      "avg_score": 8.17,
+      "total_clicks": 99131197,
+      "total_collects": 2841374,
+      "max_score": 9.6
+    },
+    {
+      "rank": 13,
+      "author": "老鹰吃小鸡",
+      "novel_count": 6,
+      "avg_score": 7.68,
+      "total_clicks": 97698653,
+      "total_collects": 1853983,
+      "max_score": 8.7
+    },
+    {
+      "rank": 14,
+      "author": "烽火戏诸侯",
+      "novel_count": 7,
+      "avg_score": 7.91,
+      "total_clicks": 96891706,
+      "total_collects": 2745131,
+      "max_score": 8.5
+    },
+    {
+      "rank": 15,
+      "author": "修真大神",
+      "novel_count": 7,
+      "avg_score": 8.16,
+      "total_clicks": 94674230,
+      "total_collects": 2216304,
+      "max_score": 9.2
+    }
+  ],
+  "word_count_analysis": [
+    {
+      "word_level": "长篇(100-300万)",
+      "count": 84,
+      "avg_score": 8.01,
+      "avg_clicks": 15926888
+    },
+    {
+      "word_level": "短篇(<50万)",
+      "count": 15,
+      "avg_score": 8.08,
+      "avg_clicks": 12592219
+    },
+    {
+      "word_level": "超长篇(300万+)",
+      "count": 83,
+      "avg_score": 8.04,
+      "avg_clicks": 14085662
+    },
+    {
+      "word_level": "中长篇(50-100万)",
+      "count": 18,
+      "avg_score": 8.06,
+      "avg_clicks": 18104316
+    }
+  ],
+  "score_click_correlation": {
+    "data": [
+      {
+        "score": 5.4,
+        "count": 1,
+        "avg_clicks": 1036454,
+        "avg_collects": 29835
+      },
+      {
+        "score": 6.2,
+        "count": 2,
+        "avg_clicks": 13123630,
+        "avg_collects": 550370
+      },
+      {
+        "score": 6.3,
+        "count": 1,
+        "avg_clicks": 8812037,
+        "avg_collects": 375456
+      },
+      {
+        "score": 6.4,
+        "count": 1,
+        "avg_clicks": 38380158,
+        "avg_collects": 1618148
+      },
+      {
+        "score": 6.5,
+        "count": 2,
+        "avg_clicks": 10879019,
+        "avg_collects": 163206
+      },
+      {
+        "score": 6.6,
+        "count": 1,
+        "avg_clicks": 5961647,
+        "avg_collects": 60802
+      },
+      {
+        "score": 6.7,
+        "count": 3,
+        "avg_clicks": 13400812,
+        "avg_collects": 240593
+      },
+      {
+        "score": 6.8,
+        "count": 2,
+        "avg_clicks": 20998431,
+        "avg_collects": 280346
+      },
+      {
+        "score": 6.9,
+        "count": 3,
+        "avg_clicks": 22798955,
+        "avg_collects": 579501
+      },
+      {
+        "score": 7.0,
+        "count": 2,
+        "avg_clicks": 24415705,
+        "avg_collects": 886111
+      },
+      {
+        "score": 7.1,
+        "count": 4,
+        "avg_clicks": 8381775,
+        "avg_collects": 313711
+      },
+      {
+        "score": 7.2,
+        "count": 5,
+        "avg_clicks": 20562590,
+        "avg_collects": 836845
+      },
+      {
+        "score": 7.3,
+        "count": 9,
+        "avg_clicks": 11103850,
+        "avg_collects": 336509
+      },
+      {
+        "score": 7.4,
+        "count": 9,
+        "avg_clicks": 16218670,
+        "avg_collects": 351042
+      },
+      {
+        "score": 7.5,
+        "count": 11,
+        "avg_clicks": 21310163,
+        "avg_collects": 705182
+      },
+      {
+        "score": 7.6,
+        "count": 10,
+        "avg_clicks": 12581119,
+        "avg_collects": 274688
+      },
+      {
+        "score": 7.7,
+        "count": 8,
+        "avg_clicks": 9964123,
+        "avg_collects": 410794
+      },
+      {
+        "score": 7.8,
+        "count": 6,
+        "avg_clicks": 21490519,
+        "avg_collects": 824146
+      },
+      {
+        "score": 7.9,
+        "count": 10,
+        "avg_clicks": 15315315,
+        "avg_collects": 513530
+      },
+      {
+        "score": 8.0,
+        "count": 10,
+        "avg_clicks": 16799819,
+        "avg_collects": 519672
+      },
+      {
+        "score": 8.1,
+        "count": 8,
+        "avg_clicks": 18022509,
+        "avg_collects": 683757
+      },
+      {
+        "score": 8.2,
+        "count": 8,
+        "avg_clicks": 9742534,
+        "avg_collects": 296180
+      },
+      {
+        "score": 8.3,
+        "count": 13,
+        "avg_clicks": 15541737,
+        "avg_collects": 397456
+      },
+      {
+        "score": 8.4,
+        "count": 10,
+        "avg_clicks": 12547703,
+        "avg_collects": 372979
+      },
+      {
+        "score": 8.5,
+        "count": 10,
+        "avg_clicks": 15124048,
+        "avg_collects": 395935
+      },
+      {
+        "score": 8.6,
+        "count": 6,
+        "avg_clicks": 16780773,
+        "avg_collects": 568561
+      },
+      {
+        "score": 8.7,
+        "count": 11,
+        "avg_clicks": 13583858,
+        "avg_collects": 366625
+      },
+      {
+        "score": 8.8,
+        "count": 8,
+        "avg_clicks": 13796277,
+        "avg_collects": 293145
+      },
+      {
+        "score": 8.9,
+        "count": 3,
+        "avg_clicks": 10888991,
+        "avg_collects": 203163
+      },
+      {
+        "score": 9.0,
+        "count": 7,
+        "avg_clicks": 12361982,
+        "avg_collects": 248600
+      },
+      {
+        "score": 9.1,
+        "count": 3,
+        "avg_clicks": 16568006,
+        "avg_collects": 415267
+      },
+      {
+        "score": 9.2,
+        "count": 2,
+        "avg_clicks": 24476552,
+        "avg_collects": 586465
+      },
+      {
+        "score": 9.3,
+        "count": 3,
+        "avg_clicks": 14182408,
+        "avg_collects": 604776
+      },
+      {
+        "score": 9.4,
+        "count": 1,
+        "avg_clicks": 9253539,
+        "avg_collects": 401355
+      },
+      {
+        "score": 9.5,
+        "count": 2,
+        "avg_clicks": 17927011,
+        "avg_collects": 726883
+      },
+      {
+        "score": 9.6,
+        "count": 2,
+        "avg_clicks": 11954241,
+        "avg_collects": 270872
+      },
+      {
+        "score": 9.8,
+        "count": 2,
+        "avg_clicks": 23796211,
+        "avg_collects": 373007
+      },
+      {
+        "score": 9.9,
+        "count": 1,
+        "avg_clicks": 9461843,
+        "avg_collects": 157353
+      }
+    ],
+    "correlation": -0.0182
+  },
+  "category_score": [
+    {
+      "category": "历史",
+      "count": 17,
+      "avg_score": 8.36,
+      "max_score": 9.4,
+      "min_score": 7.3,
+      "avg_clicks": 10727355
+    },
+    {
+      "category": "体育",
+      "count": 17,
+      "avg_score": 8.25,
+      "max_score": 9.8,
+      "min_score": 7.2,
+      "avg_clicks": 9621331
+    },
+    {
+      "category": "悬疑",
+      "count": 23,
+      "avg_score": 8.16,
+      "max_score": 9.9,
+      "min_score": 7.0,
+      "avg_clicks": 11538281
+    },
+    {
+      "category": "都市",
+      "count": 24,
+      "avg_score": 8.16,
+      "max_score": 9.8,
+      "min_score": 6.7,
+      "avg_clicks": 26361932
+    },
+    {
+      "category": "仙侠",
+      "count": 14,
+      "avg_score": 8.15,
+      "max_score": 9.3,
+      "min_score": 6.4,
+      "avg_clicks": 25142738
+    },
+    {
+      "category": "二次元",
+      "count": 25,
+      "avg_score": 8.05,
+      "max_score": 9.3,
+      "min_score": 6.3,
+      "avg_clicks": 10291953
+    },
+    {
+      "category": "军事",
+      "count": 19,
+      "avg_score": 7.92,
+      "max_score": 9.6,
+      "min_score": 6.2,
+      "avg_clicks": 10548594
+    },
+    {
+      "category": "科幻",
+      "count": 24,
+      "avg_score": 7.89,
+      "max_score": 9.5,
+      "min_score": 6.2,
+      "avg_clicks": 9775850
+    },
+    {
+      "category": "玄幻",
+      "count": 25,
+      "avg_score": 7.73,
+      "max_score": 9.2,
+      "min_score": 6.7,
+      "avg_clicks": 25441046
+    },
+    {
+      "category": "游戏",
+      "count": 12,
+      "avg_score": 7.7,
+      "max_score": 8.8,
+      "min_score": 5.4,
+      "avg_clicks": 8114003
+    }
+  ]
+}

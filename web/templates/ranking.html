@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block title %}排行榜 - 小说数据分析系统{% endblock %}
+{% block page_title %}小说排行榜{% endblock %}
+
+{% block content %}
+<!-- 排行类型切换 -->
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <div class="chart-card">
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-primary rank-btn active" data-type="click">
+                    <i class="fas fa-eye me-1"></i>点击量排行
+                </button>
+                <button class="btn btn-outline-success rank-btn" data-type="score">
+                    <i class="fas fa-star me-1"></i>评分排行
+                </button>
+                <button class="btn btn-outline-danger rank-btn" data-type="collect">
+                    <i class="fas fa-heart me-1"></i>收藏量排行
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- 排行榜图表 -->
+    <div class="col-xl-7">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-bar"></i><span id="chart-title">点击量 Top10</span></h6>
+            </div>
+            <div class="chart-container-lg" id="chart-ranking"></div>
+        </div>
+    </div>
+
+    <!-- 排行榜表格 -->
+    <div class="col-xl-5">
+        <div class="table-card">
+            <div class="table-header">
+                <div class="table-title"><i class="fas fa-list-ol me-2 text-primary"></i><span id="table-title">点击量 Top10</span></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="ranking-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:50px">排名</th>
+                            <th>书名</th>
+                            <th>分类</th>
+                            <th id="value-col-header">点击量</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ranking-tbody">
+                        <tr><td colspan="4" class="text-center py-4 text-muted">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 综合对比雷达图 -->
+    <div class="col-xl-6">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-radar"></i>Top5综合指标对比</h6>
+            </div>
+            <div class="chart-container" id="chart-radar"></div>
+        </div>
+    </div>
+
+    <!-- 评分分布散点图 -->
+    <div class="col-xl-6">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-braille"></i>评分与点击量散点图</h6>
+            </div>
+            <div class="chart-container" id="chart-scatter"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentType = 'click';
+let allData = {};
+
+$(document).ready(function() {
+    loadRankingData('click');
+
+    // 加载散点图数据
+    $.get('/api/correlation', function(res) {
+        if (res.code === 200) renderScatter(res.data.data || []);
+    });
+
+    $('.rank-btn').click(function() {
+        $('.rank-btn').removeClass('btn-primary btn-success btn-danger').addClass('btn-outline-primary btn-outline-success btn-outline-danger');
+        $(this).removeClass('btn-outline-primary btn-outline-success btn-outline-danger');
+        const type = $(this).data('type');
+        if (type === 'click') $(this).addClass('btn-primary');
+        else if (type === 'score') $(this).addClass('btn-success');
+        else $(this).addClass('btn-danger');
+        loadRankingData(type);
+    });
+});
+
+function loadRankingData(type) {
+    currentType = type;
+    $.get('/api/top_novels?type=' + type, function(res) {
+        if (res.code === 200) {
+            allData[type] = res.data;
+            renderRankingChart(res.data, type);
+            renderRankingTable(res.data, type);
+            renderRadar(res.data.slice(0, 5));
+        }
+    });
+}
+
+function getValueKey(type) {
+    return type === 'click' ? 'click_count' : type === 'score' ? 'score' : 'collect_count';
+}
+
+function getTitle(type) {
+    return type === 'click' ? '点击量 Top10' : type === 'score' ? '评分 Top10' : '收藏量 Top10';
+}
+
+function renderRankingChart(data, type) {
+    const title = getTitle(type);
+    $('#chart-title').text(title);
+    const key = getValueKey(type);
+    const chart = echarts.init(document.getElementById('chart-ranking'));
+    const reversed = [...data].reverse();
+    const colors = { click: '#4e73df', score: '#f6c23e', collect: '#e74a3b' };
+    chart.setOption({
+        tooltip: {
+            trigger: 'axis',
+            formatter: params => {
+                const d = reversed[params[0].dataIndex];
+                return `${d.name}<br/>作者: ${d.author}<br/>分类: ${d.category}<br/>${title}: ${formatNumber(params[0].value)}`;
+            }
+        },
+        grid: { left: '2%', right: '8%', bottom: '3%', top: '3%', containLabel: true },
+        xAxis: { type: 'value', axisLabel: { formatter: v => formatNumber(v) } },
+        yAxis: { type: 'category', data: reversed.map(d => d.name), axisLabel: { fontSize: 11 } },
+        series: [{
+            type: 'bar',
+            data: reversed.map(d => d[key]),
+            itemStyle: {
+                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                    { offset: 0, color: colors[type] },
+                    { offset: 1, color: colors[type] + '80' }
+                ]),
+                borderRadius: [0, 4, 4, 0]
+            },
+            label: { show: true, position: 'right', formatter: params => formatNumber(params.value), fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderRankingTable(data, type) {
+    const key = getValueKey(type);
+    const title = getTitle(type);
+    $('#table-title').text(title);
+    const headers = { click: '点击量', score: '评分', collect: '收藏量' };
+    $('#value-col-header').text(headers[type]);
+
+    let html = '';
+    data.forEach((d, i) => {
+        html += `<tr>
+            <td>${getRankBadge(i + 1)}</td>
+            <td>
+                <div style="font-weight:600;font-size:13px">${d.name}</div>
+                <div style="font-size:11px;color:#888">${d.author}</div>
+            </td>
+            <td>${getCategoryBadge(d.category)}</td>
+            <td><strong>${formatNumber(d[key])}</strong></td>
+        </tr>`;
+    });
+    $('#ranking-tbody').html(html);
+}
+
+function renderRadar(data) {
+    const chart = echarts.init(document.getElementById('chart-radar'));
+    const maxClicks = Math.max(...data.map(d => d.click_count));
+    const maxCollect = Math.max(...data.map(d => d.collect_count));
+
+    chart.setOption({
+        tooltip: {},
+        legend: { data: data.map(d => d.name), bottom: 0, textStyle: { fontSize: 11 } },
+        radar: {
+            indicator: [
+                { name: '点击量', max: maxClicks },
+                { name: '收藏量', max: maxCollect },
+                { name: '评分', max: 10 },
+                { name: '章节数', max: Math.max(...data.map(d => d.click_count / 100000)) },
+            ],
+            radius: '65%'
+        },
+        series: [{
+            type: 'radar',
+            data: data.map(d => ({
+                name: d.name,
+                value: [d.click_count, d.collect_count, d.score, d.click_count / 100000]
+            }))
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderScatter(data) {
+    const chart = echarts.init(document.getElementById('chart-scatter'));
+    chart.setOption({
+        tooltip: {
+            trigger: 'item',
+            formatter: params => `评分: ${params.value[0]}<br/>平均点击量: ${formatNumber(params.value[1])}<br/>数量: ${params.value[2]}部`
+        },
+        grid: { left: '3%', right: '4%', bottom: '10%', containLabel: true },
+        xAxis: { type: 'value', name: '评分', min: 5, max: 10, nameLocation: 'middle', nameGap: 25 },
+        yAxis: { type: 'value', name: '平均点击量', axisLabel: { formatter: v => formatNumber(v) } },
+        series: [{
+            type: 'scatter',
+            data: data.map(d => [d.score, d.avg_clicks, d.count]),
+            symbolSize: params => Math.max(8, Math.min(30, params[2] * 3)),
+            itemStyle: {
+                color: new echarts.graphic.RadialGradient(0.4, 0.3, 1, [
+                    { offset: 0, color: 'rgba(78,115,223,0.8)' },
+                    { offset: 1, color: 'rgba(54,185,204,0.8)' }
+                ])
+            }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+</script>
+{% endblock %}

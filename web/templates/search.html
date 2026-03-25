@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% block title %}数据查询 - 小说数据分析系统{% endblock %}
+{% block page_title %}数据查询{% endblock %}
+
+{% block content %}
+<!-- 搜索区域 -->
+<div class="chart-card mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">关键词搜索</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <input type="text" class="form-control" id="search-keyword" placeholder="书名或作者名...">
+            </div>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-semibold">分类筛选</label>
+            <select class="form-select" id="search-category">
+                <option value="">全部分类</option>
+                <option>玄幻</option>
+                <option>仙侠</option>
+                <option>都市</option>
+                <option>历史</option>
+                <option>游戏</option>
+                <option>科幻</option>
+                <option>悬疑</option>
+                <option>军事</option>
+                <option>体育</option>
+                <option>二次元</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-semibold">排序字段</label>
+            <select class="form-select" id="sort-by">
+                <option value="click_count">点击量</option>
+                <option value="score">评分</option>
+                <option value="collect_count">收藏量</option>
+                <option value="word_count">字数</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-semibold">排序方式</label>
+            <select class="form-select" id="sort-order">
+                <option value="desc">降序</option>
+                <option value="asc">升序</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" id="btn-search">
+                <i class="fas fa-search me-1"></i>查询
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 数据表格 -->
+<div class="table-card">
+    <div class="table-header">
+        <div class="table-title">
+            <i class="fas fa-database me-2 text-primary"></i>
+            小说数据列表
+            <span class="badge bg-secondary ms-2" id="total-count">--</span>
+        </div>
+        <div class="text-muted" style="font-size:13px">
+            第 <span id="current-page">1</span> 页，共 <span id="total-pages">--</span> 页
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:50px">#</th>
+                    <th>书名</th>
+                    <th>作者</th>
+                    <th>分类</th>
+                    <th>状态</th>
+                    <th>评分</th>
+                    <th>点击量</th>
+                    <th>收藏量</th>
+                    <th>字数</th>
+                    <th>更新时间</th>
+                </tr>
+            </thead>
+            <tbody id="novel-tbody">
+                <tr><td colspan="10" class="text-center py-4 text-muted">
+                    <i class="fas fa-spinner fa-spin me-2"></i>加载中...
+                </td></tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- 分页 -->
+    <div class="d-flex justify-content-center py-3">
+        <nav>
+            <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+        </nav>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentPage = 1;
+const pageSize = 20;
+
+$(document).ready(function() {
+    loadData(1);
+
+    $('#btn-search').click(function() {
+        loadData(1);
+    });
+
+    $('#search-keyword').keypress(function(e) {
+        if (e.which === 13) loadData(1);
+    });
+});
+
+function loadData(page) {
+    currentPage = page;
+    const params = {
+        page: page,
+        page_size: pageSize,
+        keyword: $('#search-keyword').val(),
+        category: $('#search-category').val(),
+        sort_by: $('#sort-by').val(),
+        sort_order: $('#sort-order').val(),
+    };
+
+    $('#novel-tbody').html('<tr><td colspan="10" class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin me-2"></i>加载中...</td></tr>');
+
+    $.get('/api/novels', params, function(res) {
+        if (res.code === 200) {
+            const d = res.data;
+            $('#total-count').text(d.total + '条');
+            $('#current-page').text(page);
+            const totalPages = Math.ceil(d.total / pageSize);
+            $('#total-pages').text(totalPages);
+            renderTable(d.list, (page - 1) * pageSize);
+            renderPagination(page, totalPages);
+        }
+    });
+}
+
+function renderTable(data, offset) {
+    if (!data || data.length === 0) {
+        $('#novel-tbody').html('<tr><td colspan="10" class="text-center py-4 text-muted">暂无数据</td></tr>');
+        return;
+    }
+
+    let html = '';
+    data.forEach((d, i) => {
+        const score = parseFloat(d.score || 0);
+        const scoreColor = score >= 9 ? 'success' : score >= 8 ? 'primary' : score >= 7 ? 'warning' : 'danger';
+        const statusBadge = d.status === '已完结'
+            ? '<span class="badge bg-success">已完结</span>'
+            : '<span class="badge bg-info">连载中</span>';
+
+        html += `<tr>
+            <td class="text-muted">${offset + i + 1}</td>
+            <td>
+                <div style="font-weight:600;font-size:13px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${d.name}">${d.name}</div>
+            </td>
+            <td style="font-size:13px">${d.author}</td>
+            <td>${getCategoryBadge(d.category)}</td>
+            <td>${statusBadge}</td>
+            <td><span class="badge bg-${scoreColor}">${score.toFixed(1)}</span></td>
+            <td style="font-size:13px">${formatNumber(parseInt(d.click_count || 0))}</td>
+            <td style="font-size:13px">${formatNumber(parseInt(d.collect_count || 0))}</td>
+            <td style="font-size:13px">${formatNumber(parseInt(d.word_count || 0))}字</td>
+            <td style="font-size:12px;color:#888">${d.update_time || '--'}</td>
+        </tr>`;
+    });
+    $('#novel-tbody').html(html);
+}
+
+function renderPagination(current, total) {
+    if (total <= 1) {
+        $('#pagination').html('');
+        return;
+    }
+
+    let html = '';
+    html += `<li class="page-item ${current === 1 ? 'disabled' : ''}">
+        <a class="page-link" href="#" onclick="loadData(${current - 1})">上一页</a>
+    </li>`;
+
+    const start = Math.max(1, current - 2);
+    const end = Math.min(total, current + 2);
+
+    if (start > 1) html += `<li class="page-item"><a class="page-link" href="#" onclick="loadData(1)">1</a></li>`;
+    if (start > 2) html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+
+    for (let i = start; i <= end; i++) {
+        html += `<li class="page-item ${i === current ? 'active' : ''}">
+            <a class="page-link" href="#" onclick="loadData(${i})">${i}</a>
+        </li>`;
+    }
+
+    if (end < total - 1) html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+    if (end < total) html += `<li class="page-item"><a class="page-link" href="#" onclick="loadData(${total})">${total}</a></li>`;
+
+    html += `<li class="page-item ${current === total ? 'disabled' : ''}">
+        <a class="page-link" href="#" onclick="loadData(${current + 1})">下一页</a>
+    </li>`;
+
+    $('#pagination').html(html);
+}
+</script>
+{% endblock %}

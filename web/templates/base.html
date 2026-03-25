@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}小说数据分析与可视化系统{% endblock %}</title>
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.0/dist/jquery.min.js"></script>
+    <style>
+        :root {
+            --primary: #4e73df;
+            --success: #1cc88a;
+            --info: #36b9cc;
+            --warning: #f6c23e;
+            --danger: #e74a3b;
+            --dark: #1a1a2e;
+            --sidebar-bg: #1a1a2e;
+            --sidebar-width: 240px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--sidebar-bg);
+            z-index: 1000;
+            overflow-y: auto;
+            transition: all 0.3s;
+        }
+
+        .sidebar-brand {
+            padding: 20px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .sidebar-brand h4 {
+            color: #fff;
+            font-size: 14px;
+            margin: 8px 0 0;
+            line-height: 1.4;
+        }
+
+        .sidebar-brand .brand-icon {
+            font-size: 32px;
+            color: #f6c23e;
+        }
+
+        .sidebar-nav {
+            padding: 16px 0;
+        }
+
+        .nav-section-title {
+            color: rgba(255,255,255,0.4);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 20px 4px;
+            margin-top: 8px;
+        }
+
+        .sidebar-nav .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav .nav-item a:hover,
+        .sidebar-nav .nav-item a.active {
+            color: #fff;
+            background: rgba(255,255,255,0.08);
+            border-left-color: #4e73df;
+        }
+
+        .sidebar-nav .nav-item a i {
+            width: 20px;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        /* 顶部导航 */
+        .topbar {
+            background: #fff;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .topbar-info {
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            padding: 24px;
+        }
+
+        /* 统计卡片 */
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .stat-card.success { border-left-color: var(--success); }
+        .stat-card.info { border-left-color: var(--info); }
+        .stat-card.warning { border-left-color: var(--warning); }
+        .stat-card.danger { border-left-color: var(--danger); }
+
+        .stat-card .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            line-height: 1;
+        }
+
+        .stat-card .stat-icon {
+            font-size: 36px;
+            opacity: 0.15;
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .stat-card .stat-sub {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 6px;
+        }
+
+        /* 图表卡片 */
+        .chart-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+        }
+
+        .chart-card .card-header-custom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .chart-card .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .chart-card .card-title i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 350px;
+        }
+
+        .chart-container-lg {
+            width: 100%;
+            height: 450px;
+        }
+
+        /* 表格 */
+        .table-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+
+        .table-card .table-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .table-card .table-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .rank-1 { background: #FFD700; color: #333; }
+        .rank-2 { background: #C0C0C0; color: #333; }
+        .rank-3 { background: #CD7F32; color: #fff; }
+        .rank-other { background: #f0f0f0; color: #666; }
+
+        /* 加载动画 */
+        .loading-spinner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            color: #888;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main-content { margin-left: 0; }
+        }
+
+        /* 徽章 */
+        .category-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .badge-xuanhuan { background: #e8f4ff; color: #1890ff; }
+        .badge-xiaxia { background: #f0f5ff; color: #722ed1; }
+        .badge-dushi { background: #fff7e6; color: #fa8c16; }
+        .badge-lishi { background: #fff1f0; color: #f5222d; }
+        .badge-youxi { background: #f6ffed; color: #52c41a; }
+        .badge-kehuan { background: #e6fffb; color: #13c2c2; }
+        .badge-other { background: #f5f5f5; color: #666; }
+
+        /* 进度条 */
+        .score-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: #f0f0f0;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #4e73df, #36b9cc);
+            transition: width 0.8s ease;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fas fa-book-open"></i></div>
+            <h4>小说数据分析<br>可视化系统</h4>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">数据概览</div>
+            <ul class="nav flex-column" id="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+                        <i class="fas fa-tachometer-alt"></i> 数据总览
+                    </a>
+                </li>
+                <div class="nav-section-title">数据分析</div>
+                <li class="nav-item">
+                    <a href="/ranking" class="{% if request.path == '/ranking' %}active{% endif %}">
+                        <i class="fas fa-trophy"></i> 排行榜
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/category" class="{% if request.path == '/category' %}active{% endif %}">
+                        <i class="fas fa-tags"></i> 分类分析
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/score" class="{% if request.path == '/score' %}active{% endif %}">
+                        <i class="fas fa-star"></i> 评分分析
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/author" class="{% if request.path == '/author' %}active{% endif %}">
+                        <i class="fas fa-user-edit"></i> 作者分析
+                    </a>
+                </li>
+                <div class="nav-section-title">数据管理</div>
+                <li class="nav-item">
+                    <a href="/search" class="{% if request.path == '/search' %}active{% endif %}">
+                        <i class="fas fa-search"></i> 数据查询
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div style="padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.1); margin-top: auto;">
+            <div style="color: rgba(255,255,255,0.4); font-size: 11px; text-align: center;">
+                基于 Apache Spark<br>
+                <span style="color: rgba(255,255,255,0.2);">李安娜 · 2026届毕业设计</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 顶部栏 -->
+        <div class="topbar">
+            <div class="topbar-title">{% block page_title %}数据总览{% endblock %}</div>
+            <div class="topbar-info">
+                <i class="fas fa-clock me-1"></i>
+                <span id="current-time"></span>
+            </div>
+        </div>
+
+        <!-- 内容区 -->
+        <div class="content-area">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script>
+        // 实时时钟
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').textContent = now.toLocaleString('zh-CN');
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // 数字格式化
+        function formatNumber(num) {
+            if (num >= 100000000) return (num / 100000000).toFixed(1) + '亿';
+            if (num >= 10000) return (num / 10000).toFixed(1) + '万';
+            return num.toLocaleString();
+        }
+
+        // 分类徽章
+        function getCategoryBadge(cat) {
+            const map = {
+                '玄幻': 'xuanhuan', '仙侠': 'xiaxia', '都市': 'dushi',
+                '历史': 'lishi', '游戏': 'youxi', '科幻': 'kehuan'
+            };
+            const cls = map[cat] || 'other';
+            return `<span class="category-badge badge-${cls}">${cat}</span>`;
+        }
+
+        // 排名徽章
+        function getRankBadge(rank) {
+            const cls = rank <= 3 ? `rank-${rank}` : 'rank-other';
+            return `<span class="rank-badge ${cls}">${rank}</span>`;
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

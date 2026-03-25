@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block title %}作者分析 - 小说数据分析系统{% endblock %}
+{% block page_title %}作者分析{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <!-- 作者点击量排行 -->
+    <div class="col-xl-8">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-bar"></i>作者总点击量 Top15</h6>
+            </div>
+            <div class="chart-container-lg" id="chart-author-click"></div>
+        </div>
+    </div>
+
+    <!-- 作者作品数 -->
+    <div class="col-xl-4">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-book"></i>高产作者（作品数）</h6>
+            </div>
+            <div class="chart-container-lg" id="chart-author-count"></div>
+        </div>
+    </div>
+
+    <!-- 作者平均评分 -->
+    <div class="col-xl-6">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-star"></i>作者平均评分对比</h6>
+            </div>
+            <div class="chart-container" id="chart-author-score"></div>
+        </div>
+    </div>
+
+    <!-- 字数分析 -->
+    <div class="col-xl-6">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-file-alt"></i>字数分布分析</h6>
+            </div>
+            <div class="chart-container" id="chart-word-dist"></div>
+        </div>
+    </div>
+
+    <!-- 作者详细数据表 -->
+    <div class="col-xl-12">
+        <div class="table-card">
+            <div class="table-header">
+                <div class="table-title"><i class="fas fa-user-edit me-2 text-primary"></i>作者综合数据（Top15）</div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>排名</th>
+                            <th>作者</th>
+                            <th>作品数</th>
+                            <th>平均评分</th>
+                            <th>最高评分</th>
+                            <th>总点击量</th>
+                            <th>总收藏量</th>
+                        </tr>
+                    </thead>
+                    <tbody id="author-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $.get('/api/author', function(res) {
+        if (res.code === 200) {
+            renderAuthorClick(res.data);
+            renderAuthorCount(res.data);
+            renderAuthorScore(res.data);
+            renderTable(res.data);
+        }
+    });
+
+    $.get('/api/word_count', function(res) {
+        if (res.code === 200) renderWordDist(res.data);
+    });
+});
+
+const COLORS = ['#4e73df','#1cc88a','#36b9cc','#f6c23e','#e74a3b','#858796','#5a5c69','#2e59d9','#17a673','#2c9faf','#4e73df','#1cc88a','#36b9cc','#f6c23e','#e74a3b'];
+
+function renderAuthorClick(data) {
+    const chart = echarts.init(document.getElementById('chart-author-click'));
+    const reversed = [...data].reverse();
+    chart.setOption({
+        tooltip: { trigger: 'axis', formatter: params => `${params[0].name}<br/>总点击量: ${formatNumber(params[0].value)}` },
+        grid: { left: '2%', right: '8%', bottom: '3%', top: '3%', containLabel: true },
+        xAxis: { type: 'value', axisLabel: { formatter: v => formatNumber(v) } },
+        yAxis: { type: 'category', data: reversed.map(d => d.author), axisLabel: { fontSize: 12 } },
+        series: [{
+            type: 'bar',
+            data: reversed.map((d, i) => ({
+                value: d.total_clicks,
+                itemStyle: { color: COLORS[i % COLORS.length], borderRadius: [0, 4, 4, 0] }
+            })),
+            label: { show: true, position: 'right', formatter: params => formatNumber(params.value), fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderAuthorCount(data) {
+    const chart = echarts.init(document.getElementById('chart-author-count'));
+    const sorted = [...data].sort((a, b) => b.novel_count - a.novel_count).slice(0, 10);
+    chart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: {c}部' },
+        legend: { bottom: '2%', textStyle: { fontSize: 11 } },
+        color: COLORS,
+        series: [{
+            type: 'pie',
+            radius: ['30%', '65%'],
+            center: ['50%', '45%'],
+            data: sorted.map(d => ({ name: d.author, value: d.novel_count })),
+            label: { formatter: '{b}\n{c}部', fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderAuthorScore(data) {
+    const chart = echarts.init(document.getElementById('chart-author-score'));
+    const sorted = [...data].sort((a, b) => b.avg_score - a.avg_score).slice(0, 12);
+    chart.setOption({
+        tooltip: { trigger: 'axis', formatter: params => `${params[0].name}<br/>平均评分: ${params[0].value}` },
+        grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+        xAxis: {
+            type: 'category',
+            data: sorted.map(d => d.author),
+            axisLabel: { rotate: 30, fontSize: 11 }
+        },
+        yAxis: { type: 'value', min: 7, max: 10, name: '评分' },
+        series: [{
+            type: 'bar',
+            data: sorted.map((d, i) => ({
+                value: d.avg_score,
+                itemStyle: { color: COLORS[i % COLORS.length], borderRadius: [4, 4, 0, 0] }
+            })),
+            label: { show: true, position: 'top', fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderWordDist(data) {
+    const chart = echarts.init(document.getElementById('chart-word-dist'));
+    const colorMap = {
+        '超长篇(300万+)': '#4e73df',
+        '长篇(100-300万)': '#1cc88a',
+        '中长篇(50-100万)': '#f6c23e',
+        '短篇(<50万)': '#e74a3b'
+    };
+    chart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: {c}部 ({d}%)' },
+        legend: { bottom: '2%', textStyle: { fontSize: 11 } },
+        series: [{
+            type: 'pie',
+            radius: ['40%', '70%'],
+            center: ['50%', '45%'],
+            data: data.map(d => ({
+                name: d.word_level,
+                value: d.count,
+                itemStyle: { color: colorMap[d.word_level] || '#858796' }
+            })),
+            label: { formatter: '{b}\n{c}部', fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderTable(data) {
+    let html = '';
+    data.forEach(d => {
+        html += `<tr>
+            <td>${getRankBadge(d.rank)}</td>
+            <td><strong>${d.author}</strong></td>
+            <td><span class="badge bg-primary">${d.novel_count}部</span></td>
+            <td>
+                <div class="d-flex align-items-center gap-2">
+                    <span>${d.avg_score}</span>
+                    <div class="score-bar flex-grow-1" style="max-width:60px">
+                        <div class="score-bar-fill" style="width:${d.avg_score * 10}%"></div>
+                    </div>
+                </div>
+            </td>
+            <td><span class="badge bg-warning text-dark">${d.max_score}</span></td>
+            <td>${formatNumber(d.total_clicks)}</td>
+            <td>${formatNumber(d.total_collects)}</td>
+        </tr>`;
+    });
+    $('#author-tbody').html(html);
+}
+</script>
+{% endblock %}

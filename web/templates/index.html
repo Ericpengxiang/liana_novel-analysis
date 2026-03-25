@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% block title %}数据总览 - 小说数据分析系统{% endblock %}
+{% block page_title %}数据总览{% endblock %}
+
+{% block content %}
+<!-- 统计卡片行 -->
+<div class="row g-3 mb-4" id="stat-cards">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card position-relative">
+            <div class="stat-label">小说总数</div>
+            <div class="stat-value" id="total-novels">--</div>
+            <div class="stat-sub">已收录作品</div>
+            <i class="fas fa-book stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card success position-relative">
+            <div class="stat-label">平均评分</div>
+            <div class="stat-value" id="avg-score">--</div>
+            <div class="stat-sub">综合评分均值</div>
+            <i class="fas fa-star stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card info position-relative">
+            <div class="stat-label">总点击量</div>
+            <div class="stat-value" id="total-clicks">--</div>
+            <div class="stat-sub">全平台累计</div>
+            <i class="fas fa-eye stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card warning position-relative">
+            <div class="stat-label">作者数量</div>
+            <div class="stat-value" id="total-authors">--</div>
+            <div class="stat-sub">活跃创作者</div>
+            <i class="fas fa-users stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+<!-- 第二行统计 -->
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card danger position-relative">
+            <div class="stat-label">总收藏量</div>
+            <div class="stat-value" id="total-collects">--</div>
+            <div class="stat-sub">读者收藏总数</div>
+            <i class="fas fa-heart stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card position-relative">
+            <div class="stat-label">总评论数</div>
+            <div class="stat-value" id="total-comments">--</div>
+            <div class="stat-sub">读者互动总数</div>
+            <i class="fas fa-comments stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card success position-relative">
+            <div class="stat-label">分类数量</div>
+            <div class="stat-value" id="total-categories">--</div>
+            <div class="stat-sub">小说类型</div>
+            <i class="fas fa-tags stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card info position-relative">
+            <div class="stat-label">平均字数</div>
+            <div class="stat-value" id="avg-word-count">--</div>
+            <div class="stat-sub">每部作品均值</div>
+            <i class="fas fa-file-alt stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+<!-- 图表区域 -->
+<div class="row g-3">
+    <!-- 分类分布饼图 -->
+    <div class="col-xl-5">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-pie"></i>小说分类分布</h6>
+            </div>
+            <div class="chart-container" id="chart-category-pie"></div>
+        </div>
+    </div>
+
+    <!-- 分类点击量柱状图 -->
+    <div class="col-xl-7">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-bar"></i>各分类总点击量对比</h6>
+            </div>
+            <div class="chart-container" id="chart-category-bar"></div>
+        </div>
+    </div>
+
+    <!-- 完结/连载比例 -->
+    <div class="col-xl-4">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-donut"></i>连载/完结比例</h6>
+            </div>
+            <div class="chart-container" id="chart-status-pie"></div>
+        </div>
+    </div>
+
+    <!-- 评分分布 -->
+    <div class="col-xl-8">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-area"></i>评分分布概览</h6>
+            </div>
+            <div class="chart-container" id="chart-score-dist"></div>
+        </div>
+    </div>
+
+    <!-- Top10点击量 -->
+    <div class="col-xl-12">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-trophy"></i>点击量 Top10 排行</h6>
+                <a href="/ranking" class="btn btn-sm btn-outline-primary">查看完整排行</a>
+            </div>
+            <div class="chart-container-lg" id="chart-top10"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // 加载概览数据
+    $.get('/api/overview', function(res) {
+        if (res.code === 200) {
+            const d = res.data;
+            $('#total-novels').text(d.total_novels);
+            $('#avg-score').text(d.avg_score);
+            $('#total-clicks').text(formatNumber(d.total_clicks));
+            $('#total-authors').text(d.total_authors);
+            $('#total-collects').text(formatNumber(d.total_collects));
+            $('#total-comments').text(formatNumber(d.total_comments));
+            $('#total-categories').text(d.total_categories);
+            $('#avg-word-count').text(formatNumber(d.avg_word_count) + '字');
+
+            // 连载/完结饼图
+            const statusData = Object.entries(d.status_stats || {}).map(([k, v]) => ({name: k, value: v}));
+            renderStatusPie(statusData);
+        }
+    });
+
+    // 加载分类数据
+    $.get('/api/category', function(res) {
+        if (res.code === 200) {
+            renderCategoryPie(res.data);
+            renderCategoryBar(res.data);
+        }
+    });
+
+    // 加载评分分布
+    $.get('/api/score_distribution', function(res) {
+        if (res.code === 200) {
+            renderScoreDist(res.data.distribution || []);
+        }
+    });
+
+    // 加载Top10
+    $.get('/api/top_novels?type=click', function(res) {
+        if (res.code === 200) {
+            renderTop10(res.data);
+        }
+    });
+});
+
+// 分类饼图
+function renderCategoryPie(data) {
+    const chart = echarts.init(document.getElementById('chart-category-pie'));
+    const pieData = data.map(d => ({name: d.category, value: d.count}));
+    chart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: {c}部 ({d}%)' },
+        legend: { orient: 'vertical', right: '5%', top: 'center', textStyle: { fontSize: 12 } },
+        color: ['#4e73df','#1cc88a','#36b9cc','#f6c23e','#e74a3b','#858796','#5a5c69','#2e59d9','#17a673','#2c9faf'],
+        series: [{
+            type: 'pie',
+            radius: ['40%', '70%'],
+            center: ['40%', '50%'],
+            data: pieData,
+            label: { show: false },
+            emphasis: { itemStyle: { shadowBlur: 10, shadowOffsetX: 0, shadowColor: 'rgba(0,0,0,0.5)' } }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+// 分类柱状图
+function renderCategoryBar(data) {
+    const chart = echarts.init(document.getElementById('chart-category-bar'));
+    const sorted = [...data].sort((a, b) => b.total_clicks - a.total_clicks);
+    chart.setOption({
+        tooltip: { trigger: 'axis', formatter: params => `${params[0].name}<br/>总点击量: ${formatNumber(params[0].value)}` },
+        grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+        xAxis: { type: 'category', data: sorted.map(d => d.category), axisLabel: { fontSize: 12 } },
+        yAxis: { type: 'value', axisLabel: { formatter: v => formatNumber(v) } },
+        series: [{
+            type: 'bar',
+            data: sorted.map(d => d.total_clicks),
+            itemStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: '#4e73df' },
+                    { offset: 1, color: '#36b9cc' }
+                ]),
+                borderRadius: [4, 4, 0, 0]
+            },
+            label: { show: true, position: 'top', formatter: params => formatNumber(params.value), fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+// 连载/完结饼图
+function renderStatusPie(data) {
+    const chart = echarts.init(document.getElementById('chart-status-pie'));
+    chart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: {c}部 ({d}%)' },
+        legend: { bottom: '5%', textStyle: { fontSize: 12 } },
+        color: ['#1cc88a', '#4e73df'],
+        series: [{
+            type: 'pie',
+            radius: ['50%', '75%'],
+            center: ['50%', '45%'],
+            data: data,
+            label: { formatter: '{b}\n{c}部', fontSize: 12 },
+            emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.3)' } }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+// 评分分布
+function renderScoreDist(data) {
+    const chart = echarts.init(document.getElementById('chart-score-dist'));
+    chart.setOption({
+        tooltip: { trigger: 'axis' },
+        grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+        xAxis: { type: 'category', data: data.map(d => d.score_range), axisLabel: { fontSize: 11 } },
+        yAxis: { type: 'value', name: '数量(部)' },
+        series: [{
+            type: 'bar',
+            data: data.map(d => d.count),
+            itemStyle: {
+                color: params => {
+                    const colors = ['#e74a3b','#f6c23e','#f6c23e','#1cc88a','#1cc88a','#4e73df','#4e73df','#36b9cc','#858796'];
+                    return colors[params.dataIndex] || '#4e73df';
+                },
+                borderRadius: [4, 4, 0, 0]
+            },
+            label: { show: true, position: 'top', fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+// Top10横向柱状图
+function renderTop10(data) {
+    const chart = echarts.init(document.getElementById('chart-top10'));
+    const reversed = [...data].reverse();
+    chart.setOption({
+        tooltip: { trigger: 'axis', formatter: params => `${params[0].name}<br/>点击量: ${formatNumber(params[0].value)}` },
+        grid: { left: '2%', right: '5%', bottom: '3%', top: '3%', containLabel: true },
+        xAxis: { type: 'value', axisLabel: { formatter: v => formatNumber(v) } },
+        yAxis: { type: 'category', data: reversed.map(d => d.name), axisLabel: { fontSize: 12 } },
+        series: [{
+            type: 'bar',
+            data: reversed.map(d => d.click_count),
+            itemStyle: {
+                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                    { offset: 0, color: '#4e73df' },
+                    { offset: 1, color: '#36b9cc' }
+                ]),
+                borderRadius: [0, 4, 4, 0]
+            },
+            label: { show: true, position: 'right', formatter: params => formatNumber(params.value), fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+</script>
+{% endblock %}

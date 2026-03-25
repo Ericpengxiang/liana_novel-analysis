@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% block title %}分类分析 - 小说数据分析系统{% endblock %}
+{% block page_title %}分类分析{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <!-- 分类数量玫瑰图 -->
+    <div class="col-xl-5">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-pie"></i>各分类作品数量（玫瑰图）</h6>
+            </div>
+            <div class="chart-container" id="chart-rose"></div>
+        </div>
+    </div>
+
+    <!-- 分类平均评分 -->
+    <div class="col-xl-7">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-star"></i>各分类平均评分对比</h6>
+            </div>
+            <div class="chart-container" id="chart-score-bar"></div>
+        </div>
+    </div>
+
+    <!-- 分类点击量堆叠 -->
+    <div class="col-xl-8">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-chart-area"></i>各分类点击量与收藏量对比</h6>
+            </div>
+            <div class="chart-container" id="chart-click-collect"></div>
+        </div>
+    </div>
+
+    <!-- 分类平均字数 -->
+    <div class="col-xl-4">
+        <div class="chart-card">
+            <div class="card-header-custom">
+                <h6 class="card-title"><i class="fas fa-file-word"></i>各分类平均字数</h6>
+            </div>
+            <div class="chart-container" id="chart-word-count"></div>
+        </div>
+    </div>
+
+    <!-- 分类详细数据表 -->
+    <div class="col-xl-12">
+        <div class="table-card">
+            <div class="table-header">
+                <div class="table-title"><i class="fas fa-table me-2 text-primary"></i>分类详细统计数据</div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>分类</th>
+                            <th>作品数</th>
+                            <th>平均评分</th>
+                            <th>总点击量</th>
+                            <th>总收藏量</th>
+                            <th>平均字数</th>
+                            <th>占比</th>
+                        </tr>
+                    </thead>
+                    <tbody id="category-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $.get('/api/category', function(res) {
+        if (res.code === 200) {
+            const data = res.data;
+            renderRose(data);
+            renderScoreBar(data);
+            renderClickCollect(data);
+            renderWordCount(data);
+            renderTable(data);
+        }
+    });
+});
+
+const COLORS = ['#4e73df','#1cc88a','#36b9cc','#f6c23e','#e74a3b','#858796','#5a5c69','#2e59d9','#17a673','#2c9faf'];
+
+function renderRose(data) {
+    const chart = echarts.init(document.getElementById('chart-rose'));
+    chart.setOption({
+        tooltip: { trigger: 'item', formatter: '{b}: {c}部 ({d}%)' },
+        legend: { bottom: '2%', textStyle: { fontSize: 11 } },
+        color: COLORS,
+        series: [{
+            type: 'pie',
+            radius: ['20%', '70%'],
+            roseType: 'area',
+            center: ['50%', '45%'],
+            data: data.map(d => ({ name: d.category, value: d.count })),
+            label: { fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderScoreBar(data) {
+    const chart = echarts.init(document.getElementById('chart-score-bar'));
+    const sorted = [...data].sort((a, b) => b.avg_score - a.avg_score);
+    chart.setOption({
+        tooltip: { trigger: 'axis', formatter: params => `${params[0].name}<br/>平均评分: ${params[0].value}` },
+        grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+        xAxis: {
+            type: 'category',
+            data: sorted.map(d => d.category),
+            axisLabel: { fontSize: 12 }
+        },
+        yAxis: { type: 'value', min: 7, max: 9, name: '评分', axisLabel: { formatter: v => v.toFixed(1) } },
+        series: [{
+            type: 'bar',
+            data: sorted.map((d, i) => ({
+                value: d.avg_score,
+                itemStyle: { color: COLORS[i % COLORS.length], borderRadius: [4, 4, 0, 0] }
+            })),
+            label: { show: true, position: 'top', formatter: params => params.value.toFixed(2), fontSize: 12 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderClickCollect(data) {
+    const chart = echarts.init(document.getElementById('chart-click-collect'));
+    chart.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+        legend: { data: ['总点击量', '总收藏量'], top: 5 },
+        grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+        xAxis: { type: 'category', data: data.map(d => d.category) },
+        yAxis: [
+            { type: 'value', name: '点击量', axisLabel: { formatter: v => formatNumber(v) } },
+            { type: 'value', name: '收藏量', axisLabel: { formatter: v => formatNumber(v) } }
+        ],
+        series: [
+            {
+                name: '总点击量',
+                type: 'bar',
+                data: data.map(d => d.total_clicks),
+                itemStyle: { color: '#4e73df', borderRadius: [4, 4, 0, 0] },
+                label: { show: false }
+            },
+            {
+                name: '总收藏量',
+                type: 'line',
+                yAxisIndex: 1,
+                data: data.map(d => d.total_collects),
+                smooth: true,
+                lineStyle: { color: '#e74a3b', width: 2 },
+                itemStyle: { color: '#e74a3b' },
+                symbol: 'circle',
+                symbolSize: 6
+            }
+        ]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderWordCount(data) {
+    const chart = echarts.init(document.getElementById('chart-word-count'));
+    const sorted = [...data].sort((a, b) => b.avg_word_count - a.avg_word_count);
+    chart.setOption({
+        tooltip: { trigger: 'axis', formatter: params => `${params[0].name}<br/>平均字数: ${formatNumber(params[0].value)}字` },
+        grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+        xAxis: { type: 'value', axisLabel: { formatter: v => formatNumber(v) } },
+        yAxis: { type: 'category', data: sorted.map(d => d.category) },
+        series: [{
+            type: 'bar',
+            data: sorted.map((d, i) => ({
+                value: d.avg_word_count,
+                itemStyle: { color: COLORS[i % COLORS.length], borderRadius: [0, 4, 4, 0] }
+            })),
+            label: { show: true, position: 'right', formatter: params => formatNumber(params.value) + '字', fontSize: 11 }
+        }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function renderTable(data) {
+    const total = data.reduce((s, d) => s + d.count, 0);
+    let html = '';
+    data.forEach((d, i) => {
+        const pct = ((d.count / total) * 100).toFixed(1);
+        html += `<tr>
+            <td>${getCategoryBadge(d.category)}</td>
+            <td><strong>${d.count}</strong></td>
+            <td>
+                <div class="d-flex align-items-center gap-2">
+                    <span>${d.avg_score}</span>
+                    <div class="score-bar flex-grow-1" style="max-width:80px">
+                        <div class="score-bar-fill" style="width:${d.avg_score * 10}%"></div>
+                    </div>
+                </div>
+            </td>
+            <td>${formatNumber(d.total_clicks)}</td>
+            <td>${formatNumber(d.total_collects)}</td>
+            <td>${formatNumber(d.avg_word_count)}字</td>
+            <td>
+                <div class="d-flex align-items-center gap-2">
+                    <span>${pct}%</span>
+                    <div class="score-bar flex-grow-1" style="max-width:80px">
+                        <div class="score-bar-fill" style="width:${pct}%"></div>
+                    </div>
+                </div>
+            </td>
+        </tr>`;
+    });
+    $('#category-tbody').html(html);
+}
+</script>
+{% endblock %}
